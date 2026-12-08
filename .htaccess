@@ -1,0 +1,12 @@
+# Deny direct HTTP access to sensitive server-side code and logs (rewrite-only; allowed in .htaccess)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block everything under includes/
+    RewriteRule ^includes/(.*)$ - [F,L]
+
+    # Block everything under logs/
+    RewriteRule ^logs/(.*)$ - [F,L]
+</IfModule>
+
+
